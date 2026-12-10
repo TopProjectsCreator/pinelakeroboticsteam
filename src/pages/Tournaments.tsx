@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import teamPhoto2025 from "@/assets/team-photo-2025.jpg";
+import teamPhoto2024 from "@/assets/team-photo-2024.jpg.asset.json";
 
 const teamEventsUrl =
   "https://ftc-events.firstinspires.org/2026/team/23442";
@@ -97,6 +98,8 @@ const Tournaments = () => {
     {
       year: "2024",
       season: "INTO THE DEEP",
+      image: teamPhoto2024.url,
+      imageAlt: "Wolverines Team 23442 - 2024 season",
       achievements: [
         "Competed in regional tournaments",
         "Advanced autonomous programming",
