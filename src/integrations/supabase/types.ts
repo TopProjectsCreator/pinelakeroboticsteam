@@ -21,7 +21,7 @@ export type Database = {
           ai_score: number | null
           ai_strengths: string | null
           ai_summary: string | null
-          attachments: Json
+          attachments: NonNullable<Json>
           commit_10_hours: string | null
           created_at: string
           email: string
@@ -31,16 +31,17 @@ export type Database = {
           parent_volunteer: string | null
           robotics_experience: string | null
           status: string
-          transcript: Json
+          transcript: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_concerns?: string | null
           ai_recommendation?: string | null
           ai_score?: number | null
           ai_strengths?: string | null
           ai_summary?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           commit_10_hours?: string | null
           created_at?: string
           email: string
@@ -50,7 +51,7 @@ export type Database = {
           parent_volunteer?: string | null
           robotics_experience?: string | null
           status?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -59,7 +60,7 @@ export type Database = {
           ai_score?: number | null
           ai_strengths?: string | null
           ai_summary?: string | null
-          attachments?: Json
+          attachments?: NonNullable<Json>
           commit_10_hours?: string | null
           created_at?: string
           email?: string
@@ -69,7 +70,7 @@ export type Database = {
           parent_volunteer?: string | null
           robotics_experience?: string | null
           status?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -87,6 +88,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           content: string
@@ -120,6 +122,7 @@ export type Database = {
           ip_hash: string
           tool: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
