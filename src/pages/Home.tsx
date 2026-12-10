@@ -10,8 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { applicationsAreClosed } from "@/lib/applicationsDeadline";
 import heroImage from "@/assets/robot-hero.jpg";
-import robotDetail from "@/assets/robot-detail.jpg";
-import teamPhoto2025 from "@/assets/team-photo-2025.jpg";
+import teamPhoto2026 from "@/assets/team-photo-2026.jpg";
 import teamWorkspace from "@/assets/team-workspace.jpg";
 import teamBuilding from "@/assets/team-building.jpg";
 import teamShopping from "@/assets/team-shopping.jpg";
@@ -191,7 +190,7 @@ const Home = () => {
               </Link>
             </div>
             <div className="order-1 lg:order-2">
-              <img src={teamPhoto2025} alt="Wolverines Team 23442 - 2025 Season" className="rounded-2xl shadow-card w-full h-auto" />
+              <img src={teamPhoto2026} alt="Wolverines Team 23442 - 2026 Season" className="rounded-2xl shadow-card w-full h-auto" />
             </div>
           </div>
         </div>

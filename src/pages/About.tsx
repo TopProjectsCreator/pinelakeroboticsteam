@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Compass, Lightbulb, Zap, Users, Heart, Sparkles, ExternalLink, Github, Youtube } from "lucide-react";
-import teamPhoto2025 from "@/assets/team-photo-2025.jpg";
+import teamPhoto2026 from "@/assets/team-photo-2026.jpg";
 import maxsimPhoto from "@/assets/team/maksim.jpg";
 import simPhoto from "@/assets/team/sim.jpg";
 import janyaPhoto from "@/assets/team/janya.jpg";
@@ -45,7 +45,7 @@ const About = () => {
 
         {/* Team Image */}
         <div className="max-w-5xl mx-auto mb-16">
-          <img src={teamPhoto2025} alt="Wolverines Team 23442 - 2025 Season" className="rounded-2xl shadow-card w-full h-auto" />
+          <img src={teamPhoto2026} alt="Wolverines Team 23442 - 2026 Season" className="rounded-2xl shadow-card w-full h-auto" />
         </div>
 
         {/* Our Story */}

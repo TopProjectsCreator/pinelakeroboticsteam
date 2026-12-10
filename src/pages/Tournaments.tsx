@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { isValid, parse } from "date-fns";
 
 import {
   Card,
@@ -14,21 +16,53 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import robot2024 from "@/assets/robot-detail.jpg";
+import teamPhoto2025 from "@/assets/team-photo-2025.jpg";
 
 const teamEventsUrl =
   "https://ftc-events.firstinspires.org/2026/team/23442";
 
-const Tournaments = () => {
-  const inProgressEvents: {
-    name: string;
-    date: string;
-    location: string;
-    league: string;
-    link: string;
-  }[] = [];
+type EventStatus = "Upcoming" | "In Progress" | "Completed";
 
-  const upcomingEvents = [
+type TournamentEvent = {
+  name: string;
+  date: string;
+  location: string;
+  league: string;
+  link: string;
+};
+
+const eventDateFormat = "MMMM d, yyyy";
+
+function getEventStatus(event: Pick<TournamentEvent, "date">, now: Date): EventStatus {
+  const eventDayStart = parse(event.date, eventDateFormat, new Date());
+  if (!isValid(eventDayStart)) return "Upcoming";
+
+  eventDayStart.setHours(0, 0, 0, 0);
+
+  const eventDayEnd = new Date(eventDayStart);
+  eventDayEnd.setDate(eventDayEnd.getDate() + 1);
+
+  if (now < eventDayStart) return "Upcoming";
+  if (now < eventDayEnd) return "In Progress";
+  return "Completed";
+}
+
+const Tournaments = () => {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const events: TournamentEvent[] = [
+    {
+      name: "Spencer League Meet 1",
+      date: "November 1, 2026",
+      location: "Beaver Lake Middle School, Sammamish, WA",
+      league: "Spencer",
+      link: teamEventsUrl,
+    },
     {
       name: "Spencer League Meet 2",
       date: "November 15, 2026",
@@ -45,15 +79,9 @@ const Tournaments = () => {
     },
   ];
 
-  const pastEvents = [
-    {
-      name: "Spencer League Meet 1",
-      date: "November 1, 2026",
-      location: "Beaver Lake Middle School, Sammamish, WA",
-      league: "Spencer",
-      link: teamEventsUrl,
-    },
-  ];
+  const inProgressEvents = events.filter((event) => getEventStatus(event, now) === "In Progress");
+  const upcomingEvents = events.filter((event) => getEventStatus(event, now) === "Upcoming");
+  const pastEvents = events.filter((event) => getEventStatus(event, now) === "Completed");
 
   const pastSeasons = [
     {
@@ -63,6 +91,8 @@ const Tournaments = () => {
         "Launched the team's website",
         "Partnered with Build the Future to sort and prepare LEGO donations for children experiencing homelessness",
       ],
+      image: teamPhoto2025,
+      imageAlt: "Wolverines Team 23442 - 2025 season",
     },
     {
       year: "2024",
@@ -71,8 +101,6 @@ const Tournaments = () => {
         "Competed in regional tournaments",
         "Advanced autonomous programming",
       ],
-      image: robot2024,
-      imageAlt: "Wolverines Team 23442 robot - 2024 season",
     },
     {
       year: "2023",
@@ -89,14 +117,8 @@ const Tournaments = () => {
     event,
     status,
   }: {
-    event: {
-      name: string;
-      date: string;
-      location: string;
-      league: string;
-      link: string;
-    };
-    status: "Upcoming" | "Completed" | "In Progress";
+    event: TournamentEvent;
+    status: EventStatus;
   }) => (
     <Card
       className={`hover:shadow-glow transition-shadow ${
@@ -111,11 +133,9 @@ const Tournaments = () => {
             <CardTitle className="mb-2">
               {event.name}
             </CardTitle>
-            <CardDescription>
-              <Badge variant="outline">
-                {event.league} League
-              </Badge>
-            </CardDescription>
+            <Badge variant="outline" className="w-fit">
+              {event.league} League
+            </Badge>
           </div>
 
           <Badge
