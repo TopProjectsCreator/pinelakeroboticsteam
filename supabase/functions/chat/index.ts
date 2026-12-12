@@ -221,11 +221,10 @@ After the summer they did tryouts. New team:
 3. Viha Apte (6, Female)
 4. Suhas Adavi (7, Male)
 5. Yi chen (7, Male)
-6. Dylan Nicola Castro Cerna (7, Male)
-7. Maksim Tarnorutskii (8, Male)
-8. Yishaan Pr (8, Male)
-9. Arjun Siravuri (8, Male)
-10. Ishaan Bansal (8, Male) 
+6. Maksim Tarnorutskii (8, Male)
+7. Yishaan Pr (8, Male)
+8. Arjun Siravuri (8, Male)
+9. Ishaan Bansal (8, Male) 
 
 
 Programming Details:

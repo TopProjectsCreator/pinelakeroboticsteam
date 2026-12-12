@@ -2,7 +2,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Compass, Lightbulb, Zap, Users, Heart, Sparkles, ExternalLink, Github, Youtube } from "lucide-react";
 import teamPhoto2026 from "@/assets/team-photo-2026.jpg";
-import maxsimPhoto from "@/assets/team/maksim.jpg";
 import ishaanPhoto from "@/assets/team/ishaan.jpg";
 import teamWorkspace from "@/assets/team-workspace.jpg";
 import teamBuilding from "@/assets/team-building.jpg";
@@ -10,16 +9,17 @@ import yishaanPortrait from "@/assets/team/yishaan-portrait.png.asset.json";
 import arjunPortrait from "@/assets/team/arjun-portrait.png.asset.json";
 import yiChenPortrait from "@/assets/team/yi-chen-portrait.png.asset.json";
 import clintonPortrait from "@/assets/team/clinton-portrait.png.asset.json";
+import lucasPortrait from "@/assets/team/lucas-portrait.png.asset.json";
+import suhasPortrait from "@/assets/team/suhas-portrait.png.asset.json";
 
 const teamMembers = [
   { name: "Ishaan Bansal", role: "Team Leader", photo: ishaanPhoto },
-  { name: "Maksim Tarnorutskii", role: "Build Team • CAD", photo: maxsimPhoto },
-  { name: "Lucas Shamshurin", role: "Team Member" },
+  { name: "Maksim Tarnorutskii", role: "Build Team • CAD" },
+  { name: "Lucas Shamshurin", role: "Team Member", photo: lucasPortrait.url },
   { name: "Aarav Bansal", role: "Team Member" },
   { name: "Viha Apte", role: "Team Member" },
-  { name: "Suhas Adavi", role: "Team Member" },
+  { name: "Suhas Adavi", role: "Team Member", photo: suhasPortrait.url },
   { name: "Yi Chen", role: "Team Member", photo: yiChenPortrait.url },
-  { name: "Dylan Nicola Castro Cerna", role: "Team Member" },
   { name: "Yishaan Pr", role: "Team Member", photo: yishaanPortrait.url },
   { name: "Arjun Siravuri", role: "Team Member", photo: arjunPortrait.url },
   { name: "Clinton Yuan", role: "Budget", photo: clintonPortrait.url },
